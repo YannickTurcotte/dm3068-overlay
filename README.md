@@ -61,7 +61,7 @@ please report the output on the forum thread or as a GitHub issue.
 | Button | Effect |
 |---|---|
 | `V⎓ … F` | switch the meter function (and the displayed unit) |
-| `⏱ − / +` | polling cadence: MAX → ÷4 → ÷10 → 1/5 s |
+| `⏱ − / +` | polling cadence: MAX → ÷4 → ÷10 → 1/5 s — **MAX never exceeds the meter's own rate**, the buttons only slow the polling down; every displayed point is still a full reading, nothing is lost |
 | `⏸ / ▶` | stop / resume acquisition (graph frozen) |
 | `🧹 Clear` | wipe the series, stats and graph |
 | `📈` | open/close the scrolling graph |
@@ -97,7 +97,9 @@ On this DM3068 firmware (01.01.00):
 - Overload is encoded as **`9.9E37`**.
 - No speed commands (`RATE`, `NPLC`, `ZERO:AUTO`, `APER`… are all rejected):
   the hardware ceiling is fixed per function — DCV ≈ 2.7 sps, CONT ≈ 28 sps,
-  DIOD ≈ 25 sps, ACV/ACI ≈ 1 sps, FREQ/PER ≈ 1 sps.
+  DIOD ≈ 25 sps, ACV/ACI ≈ 1 sps, FREQ/PER ≈ 1 sps. The author finds
+  ~2.5 sps (DCV) perfectly sufficient for bench/bias work — the Speed −/+ 
+  buttons only throttle **below** that ceiling, they never exceed it.
 - A multimeter measures **one quantity at a time**; to follow V and A at once
   like a bench supply does, you need two instruments.
 
