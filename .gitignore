@@ -5,3 +5,5 @@ logs/
 *.zip
 *.pem
 dm3068_overlay.json
+fw_download/
+probe_cmdset.py

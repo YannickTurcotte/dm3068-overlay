@@ -78,8 +78,12 @@ please report the output on the forum thread or as a GitHub issue.
 
 On this DM3068 firmware (01.01.00):
 
-- **VXI-11 is dead** (the TCP/111 portmapper accepts the connection but never
-  answers) → PyVISA / `python-vxi11` hang forever. Don't bother.
+- **VXI-11 depends on the firmware**: broken on fw **≤ 1.10** (the TCP/111
+  portmapper accepts the connection but never answers — PyVISA /
+  `python-vxi11` hang forever). **Fixed in fw 1.11**
+  (`01.01.00.01.11.00.00`, verified 2026-12-01: a full `python-vxi11`
+  session works over LAN). Either way, port 5555 raw SCPI works on both
+  firmwares and is what the overlay uses.
 - **TCP port 5555 speaks plain-text SCPI** (it used to feed the old Java
   web-control applet, which modern browsers can no longer run):
   ```python
